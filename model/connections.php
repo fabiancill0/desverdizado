@@ -2,7 +2,7 @@
 
 class Connections
 {
-  private $dbServ = "ProdServFtgo_2025_pruebas";
+  private $dbServ = "ProdServFtgo_2025";
   private $username = "fcarrasco";
   private $pass = "jygtsygp";
 
