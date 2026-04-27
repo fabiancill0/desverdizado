@@ -35,6 +35,162 @@ $datos = [
     'mod2' => $row->lode_mohod2,
     'mod3' => $row->lode_mohod3,
     'dias' => $row->lode_diades,
-    'estado' => $row->estado
+    'estado' => ($row->lode_estado == 1) ? 'Desverdizando' : 'Disponible'
 ];
-echo json_encode($datos);
+
+?>
+<div class="container-fluid">
+    <div class="card mt-2 bg-<?= ($row->lode_estado == 1) ? 'success' : 'warning' ?>-subtle">
+        <div class="card-body">
+            <div class="row justify-content-center">
+                <div class="input-group mb-2">
+                    <div class="form-floating">
+                        <input id="lote" class="form-control" type="text" placeholder="Lote" disabled value="<?= $datos['lote'] ?>">
+                        <label for="lote">Lote</label>
+                    </div>
+                    <div class="form-floating">
+                        <input id="guia" class="form-control" type="text" placeholder="Guía" disabled value="<?= $datos['guia'] ?>">
+                        <label for="guia">Guía</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-xl-6 col-lg-6 col-12" id="detalle">
+                    <div class="input-group mb-2">
+                        <div class="form-floating">
+                            <input id="kilosNetos" class="form-control" type="text" placeholder="Kilos Netos" disabled value="<?= $datos['kilosNetos'] ?>">
+                            <label for="kilosNetos">Kilos Netos</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="bultos" class="form-control" type="text" placeholder="Bultos" disabled value="<?= $datos['bultos'] ?>">
+                            <label for="bultos">Bultos</label>
+                        </div>
+                    </div>
+                    <div class="input-group mb-2">
+                        <div class="form-floating col-xl-4 col-4">
+                            <input id="codigoProd" class="form-control" type="text" placeholder="Codigo" disabled value="<?= $datos['codigoProd'] ?>">
+                            <label for="codigoProd">Código</label>
+                        </div>
+                        <div class="form-floating col-xl-8 col-8">
+                            <input id="nombreProd" class="form-control" type="text" placeholder="Productor" disabled value="<?= $datos['nombreProd'] ?>">
+                            <label for="nombreProd">Productor</label>
+                        </div>
+                    </div>
+                    <div class="input-group mb-2">
+                        <div class="form-floating">
+                            <input id="predio" class="form-control" type="text" placeholder="Predio" disabled value="<?= $datos['predio'] ?>">
+                            <label for="predio">Predio</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="cuartel" class="form-control" type="text" placeholder="Cuartel" disabled value="<?= $datos['cuartel'] ?>">
+                            <label for="cuartel">Cuartel</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="variedad" class="form-control" type="text" placeholder="Variedad" disabled value="<?= $datos['variedad'] ?>">
+                            <label for="variedad">Variedad</label>
+                        </div>
+                    </div>
+                    <div class="input-group mb-2">
+                        <div class="form-floating">
+                            <input id="camara" class="form-control" type="text" placeholder="Camara" disabled value="<?= $datos['camara'] ?>">
+                            <label for="camara">Camara</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="tipoFrio" class="form-control" type="text" placeholder="Tipo Frío" disabled value="<?= $datos['tipoFrio'] ?>">
+                            <label for="tipoFrio">Tipo Frío</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="periodo" class="form-control" type="text" placeholder="Periodo" disabled value="<?= $datos['periodo'] ?>">
+                            <label for="periodo">Período</label>
+                        </div>
+                    </div>
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">Salida Estimada</span>
+                        <div class="form-floating">
+                            <input id="fechaEst" class="form-control" type="date" placeholder="Fecha" disabled value="<?= $datos['fechaEst'] ?>">
+                            <label for="fechaEst">Fecha</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="horaEst" class="form-control" type="time" placeholder="Hora" disabled value="<?= $datos['horaEst'] ?>">
+                            <label for="horaEst">Hora</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-12" id="ingreso">
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">Ingreso</span>
+                        <div class="form-floating">
+                            <input id="fechaIng" onchange="getDias()" class="form-control" type="date" placeholder="Fecha" value="<?= $datos['fechaIng'] ?>">
+                            <label for="fechaIng">Fecha</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="horaIng" onchange="getDias()" class="form-control" type="time" placeholder="Hora" value="<?= $datos['horaIng'] ?>">
+                            <label for="horaIng">Hora</label>
+                        </div>
+                    </div>
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">Salida Real</span>
+                        <div class="form-floating">
+                            <input id="fechaReal" onchange="getDias()" class="form-control" type="date" placeholder="Fecha" value="<?= $datos['fechaReal'] ?>">
+                            <label for="fechaReal">Fecha</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="horaReal" onchange="getDias()" class="form-control" type="time" placeholder="Hora" value="<?= $datos['horaReal'] ?>">
+                            <label for="horaReal">Hora</label>
+                        </div>
+                    </div>
+                    <div class="form-floating mb-2">
+                        <input id="obs" class="form-control" type="text" placeholder="Observaciones" value="<?= mb_convert_encoding($datos['obs'], 'UTF-8', 'ISO-8859-1') ?>">
+                        <label for="obs">Observaciones</label>
+                    </div>
+                    <div class="input-group mb-2">
+                        <div class="form-floating">
+                            <input id="mod1" onchange="updateSalidaEst(1)" class="form-control" type="number" placeholder="1° Mod" value="<?= ($datos['mod1'] !== null) ? $datos['mod1'] : 0 ?>" <?= ($datos['mod1'] !== null || $datos['mod1'] === 0) ? 'disabled' : '' ?>>
+                            <label for="mod1">1° Mod</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="mod2" onchange="updateSalidaEst(2)" class="form-control" type="number" placeholder="2° Mod" value="<?= ($datos['mod2'] !== null) ? $datos['mod2'] : 0 ?>" <?= ($datos['mod2'] !== null || $datos['mod2'] === 0) ? 'disabled' : '' ?>>
+                            <label for="mod2">2° Mod</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="mod3" onchange="updateSalidaEst(3)" class="form-control" type="number" placeholder="3° Mod" value="<?= ($datos['mod3'] !== null) ? $datos['mod3'] : 0 ?>" <?= ($datos['mod3'] !== null || $datos['mod3'] === 0) ? 'disabled' : '' ?>>
+                            <label for="mod3">3° Mod</label>
+                        </div>
+                    </div>
+                    <div class="input-group mb-2">
+                        <div class="form-floating">
+                            <input id="dias" class="form-control" type="text" placeholder="Días Desv." disabled value="<?= $datos['dias'] ?>">
+                            <label for="dias">Días Desv.</label>
+                        </div>
+                        <div class="form-floating">
+                            <input id="estado" class="form-control" type="text" placeholder="Estado" disabled value="<?= $datos['estado'] ?>">
+                            <label for="estado">Estado</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <?php
+            if ($row->lode_estado == 1) {
+            ?>
+                <div class="row">
+                    <div class="d-flex justify-content-center col-xl col-lg col-12 mb-0 mb-xl-0">
+                        <button id="save" onclick="estadoLote('guardado')" class="col-xl-4 col-lg-4 col-12 btn btn-success" type="button"><i class="bi bi-floppy"></i> Guardar</button>
+                    </div>
+                </div>
+            <?php
+            } else {
+            ?>
+                <div class="row">
+                    <div class="d-flex justify-content-center col-xl col-lg col-12 mb-0 mb-xl-0">
+                        <button id="update" onclick="estadoLote('actualizar')" class="col-xl-4 col-lg-4 col-12 btn btn-warning" type="button"><i class="bi bi-arrow-repeat"></i> Actualizar</button>
+                    </div>
+                    <div class="d-flex justify-content-center col-xl col-lg col-12 mb-0 mb-xl-0">
+                        <button id="update" onclick="estadoLote('reiniciar')" class="col-xl-4 col-lg-4 col-12 btn btn-danger" type="button"><i class="bi bi-trash"></i> Reiniciar</button>
+                    </div>
+                </div>
+            <?php
+            }
+            ?>
+        </div>
+    </div>
+</div>
