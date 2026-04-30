@@ -36,8 +36,9 @@ $queries = new Queries;
             </div>
             <div class="card-body">
                 <input id="planta" type="hidden" value="85" disabled>
-                <div class="row justify-content-center mb-2" id="encabezado">
-                    <div class="input-group col-xl col-lg  col-12 mb-2 mb-xl-0">
+                <input id="statusPass" type="hidden" value="false" disabled>
+                <div class="row g-1 justify-content-center" id="encabezado">
+                    <div class="col-xl-5 col-6">
                         <div class="form-floating">
                             <select id="cliente" class="form-select">
                                 <?php
@@ -46,6 +47,8 @@ $queries = new Queries;
                             </select>
                             <label for="cliente">Cliente</label>
                         </div>
+                    </div>
+                    <div class="col-xl-5 col-6">
                         <div class="form-floating">
                             <select id="especie" class="form-select">
                                 <?php
@@ -54,7 +57,9 @@ $queries = new Queries;
                             </select>
                             <label for="especie">Especie</label>
                         </div>
-                        <button class="btn btn-primary" id="search" data-bs-target="#searchModalToggle" data-bs-toggle="modal">Buscar Lotes</button>
+                    </div>
+                    <div class="col-xl-2 col-12">
+                        <button class="btn btn-primary col-12 h-100" id="search" data-bs-target="#searchModalToggle" data-bs-toggle="modal">Buscar Lotes</button>
                     </div>
                 </div>
                 <div id="detalle_lote" class="text-center"></div>
@@ -73,5 +78,26 @@ $queries = new Queries;
                 </div>
             </div>
         </div>
+        <!--<div class="modal fade" id="passwordToggle" aria-hidden="true" aria-labelledby="passwordLabel" tabindex="-1">
+            <div class="modal-dialog modal-fullscreen-lg modal-xl modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="passwordLabel">Ingrese la contraseña para cargar lotes</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-floating mb-1">
+                            <input id="pass" class="form-control" type="password" placeholder="Contraseña">
+                            <label for="pass">Contrasaña</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="col-xl-2 col-12">
+                            <button class="btn btn-primary col-12 h-100" id="search" data-bs-target="#searchModalToggle" data-bs-toggle="modal">Buscar Lotes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>-->
     </div>
 </body>

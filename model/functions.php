@@ -69,7 +69,7 @@ WHERE deta.tpmv_codigo = 1 AND deta.clie_codigo = ? AND desv.lote_espcod = ? AND
         if ($contador == 0) {
         ?>
           <tr>
-            <td colspan="4" class="text-center">No se encontraron lotes en proceso de desverdizado</td>
+            <td colspan="5" class="text-center">No se encontraron lotes en proceso de desverdizado</td>
           </tr>
         <?php
         }

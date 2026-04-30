@@ -42,6 +42,7 @@ if ($_POST['type'] == 'guardado') {
         ($datos->mod2 != 0) ? 'sjara' : null,
         ($datos->mod3 != 0) ? $datos->mod3 : null,
         ($datos->mod3 != 0) ? 'sjara' : null,
+        $datos->periodo,
         $datos->planta,
         $datos->especie,
         $datos->lote
@@ -98,9 +99,9 @@ if ($_POST['type'] == 'guardado') {
         $datos->horaIng,
         $datos->fechaEst,
         $datos->horaEst,
-        $datos->fechaReal,
-        $datos->horaReal,
-        $datos->dias,
+        ($datos->fechaReal == '') ? null : $datos->fechaReal,
+        ($datos->horaReal == '') ? null : $datos->horaReal,
+        ($datos->dias == '') ? null : $datos->dias,
         $datos->estado,
         ($datos->mod1 != 0) ? $datos->mod1 : null,
         ($datos->mod1 != 0) ? 'sjara' : null,
@@ -108,6 +109,7 @@ if ($_POST['type'] == 'guardado') {
         ($datos->mod2 != 0) ? 'sjara' : null,
         ($datos->mod3 != 0) ? $datos->mod3 : null,
         ($datos->mod3 != 0) ? 'sjara' : null,
+        $datos->periodo,
         $datos->planta,
         $datos->especie,
         $datos->lote
@@ -135,6 +137,7 @@ if ($_POST['type'] == 'guardado') {
         null,
         null,
         null,
+        $datos->periodo,
         $datos->planta,
         $datos->especie,
         $datos->lote
