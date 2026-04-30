@@ -101,16 +101,6 @@ $datos = [
                                 <label for="tipoFrio">Tipo Frío</label>
                             </div>
                         </div>
-                        <div class="input-group">
-                            <div class="form-floating">
-                                <input id="estado" class="form-control" type="text" placeholder="Estado" disabled value="<?= $datos['estado'] ?>">
-                                <label for="estado">Estado</label>
-                            </div>
-                            <div class="form-floating">
-                                <input id="dias" class="form-control" type="text" placeholder="Días Desv." disabled value="<?= $datos['dias'] ?>">
-                                <label for="dias">Días Desv.</label>
-                            </div>
-                        </div>
                     </div>
                 </div>
                 <div class="col-xl-6 col-lg-6 col-12" id="ingreso">
@@ -215,6 +205,16 @@ $datos = [
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="input-group mb-1">
+                            <div class="form-floating">
+                                <input id="estado" class="form-control" type="text" placeholder="Estado" disabled value="<?= $datos['estado'] ?>">
+                                <label for="estado">Estado</label>
+                            </div>
+                            <div class="form-floating">
+                                <input id="dias" class="form-control" type="text" placeholder="Días Desv." disabled value="<?= $datos['dias'] ?>">
+                                <label for="dias">Días Desv.</label>
                             </div>
                         </div>
                         <?php
