@@ -101,7 +101,7 @@ if ($_POST['type'] == 'guardado') {
         $datos->horaEst,
         ($datos->fechaReal == '') ? null : $datos->fechaReal,
         ($datos->horaReal == '') ? null : $datos->horaReal,
-        ($datos->dias == '') ? null : $datos->dias,
+        ($datos->dias == '' || $datos->dias == 'NaN') ? null : $datos->dias,
         $datos->estado,
         ($datos->mod1 != 0) ? $datos->mod1 : null,
         ($datos->mod1 != 0) ? 'sjara' : null,
