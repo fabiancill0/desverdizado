@@ -32,8 +32,10 @@ function cargaLote(p, e, l) {
     });
 }
 function getDias() {
+    updateSalidaEst()
     var ingreso = new Date($('#fechaIng').val() + ' ' + $('#horaIng').val());
     var salidaReal = new Date($('#fechaReal').val() + ' ' + $('#horaReal').val());
+    console.log($('#fechaReal').val() + ' ' + $('#horaReal').val())
     var dias = Math.abs(ingreso - salidaReal) / (1000 * 60 * 60 * 24);
     $('#dias').val(dias.toPrecision(3));
 }
