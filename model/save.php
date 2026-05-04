@@ -18,11 +18,14 @@ $datos = json_decode($_POST['datos']);
 $tarjas =  json_decode($func->getTarjasLote($conexion, $datos->cliente, $datos->planta, $datos->especie, $datos->lote));
 $maxMov =  json_decode($func->getUltimoMovtoCamara($conexion, $datos->planta, $datos->cliente));
 $envases = json_decode($func->getEnvasesLote($conexion, $datos->cliente, $datos->planta, $datos->especie, $datos->lote));
+$existeEnCamara = json_decode($func->existeLoteEnCamara($conexion, $datos->planta, $datos->especie, $datos->lote));
 $resultUpdateDesverdizadoLote = odbc_prepare($conexion, $queries->updateDesverdizadoLote());
 $resultUpdateCamaraLote = odbc_prepare($conexion, $queries->updateCamaraLote());
 $resultInsertaMovtoCamaraEnca = odbc_prepare($conexion, $queries->insertaMovtoCamaraEnca());
 $resultInsertaMovtoCamaraDeta = odbc_prepare($conexion, $queries->insertaMovtoCamaraDeta());
 $resultUpdateMovtoBins = odbc_prepare($conexion, $queries->updateMovtoBins());
+$resultInsertaUbicacion = odbc_prepare($conexion, $queries->insertaUbicacion());
+$resultUpdateUbicacion = odbc_prepare($conexion, $queries->updateUbicacion());
 
 if ($_POST['type'] == 'guardado') {
     //Actualizando desvardizado de lote
@@ -87,6 +90,21 @@ if ($_POST['type'] == 'guardado') {
         $datos->especie,
         $datos->lote
     ]);
+    if ($existeEnCamara->existe) {
+        $statusUpdateUbicacion = odbc_execute($resultUpdateUbicacion, [
+            ($datos->ubicacion == 0) ? null : $datos->ubicacion,
+            $datos->planta,
+            $datos->especie,
+            $datos->lote
+        ]);
+    } else {
+        $statusInsertaUbicacion = odbc_execute($resultInsertaUbicacion, [
+            $datos->planta,
+            $datos->especie,
+            $datos->lote,
+            ($datos->ubicacion == 0) ? null : $datos->ubicacion
+        ]);
+    }
     if ($statusUpdateDesverdizadoLote && $statusUpdateCamaraLote && $statusInsertaMovtoCamaraEnca && $statusInsertaMovtoCamaraDeta && $statusUpdateMovtoBins) {
         echo json_encode(['message' => 'Lote guardado exitosamente']);
     } else {
@@ -114,6 +132,21 @@ if ($_POST['type'] == 'guardado') {
         $datos->especie,
         $datos->lote
     ]);
+    if ($existeEnCamara->existe) {
+        $statusUpdateUbicacion = odbc_execute($resultUpdateUbicacion, [
+            ($datos->ubicacion == 0) ? null : $datos->ubicacion,
+            $datos->planta,
+            $datos->especie,
+            $datos->lote
+        ]);
+    } else {
+        $statusInsertaUbicacion = odbc_execute($resultInsertaUbicacion, [
+            $datos->planta,
+            $datos->especie,
+            $datos->lote,
+            ($datos->ubicacion == 0) ? null : $datos->ubicacion
+        ]);
+    }
     if ($statusUpdateDesverdizadoLote) {
         echo json_encode(['message' => 'Lote actualizado exitosamente']);
     } else {
@@ -182,6 +215,21 @@ if ($_POST['type'] == 'guardado') {
         $datos->especie,
         $datos->lote
     ]);
+    if ($existeEnCamara->existe) {
+        $statusUpdateUbicacion = odbc_execute($resultUpdateUbicacion, [
+            null,
+            $datos->planta,
+            $datos->especie,
+            $datos->lote
+        ]);
+    } else {
+        $statusInsertaUbicacion = odbc_execute($resultInsertaUbicacion, [
+            $datos->planta,
+            $datos->especie,
+            $datos->lote,
+            null
+        ]);
+    }
     if ($statusUpdateDesverdizadoLote && $statusUpdateCamaraLote && $statusInsertaMovtoCamaraEnca && $statusInsertaMovtoCamaraDeta && $statusUpdateMovtoBins) {
         echo json_encode(['message' => 'Lote reiniciado exitosamente']);
     } else {

@@ -57,7 +57,7 @@ function estadoLote(type) {
         if (confirm('Esta acción no liberará el lote de desverdizado, desea continuar?')) {
             var lote_ingreso = document.querySelector('#ingreso');
             var inputs = lote_ingreso.getElementsByTagName('input');
-            var inputs_array = {
+            var inputsObject = {
                 planta: $('#planta').val(),
                 especie: $('#especie').val(),
                 cliente: $('#cliente').val(),
@@ -65,25 +65,26 @@ function estadoLote(type) {
                 fechaEst: $('#fechaEst').val(),
                 horaEst: $('#horaEst').val(),
                 bultos: $('#bultos').val(),
+                ubicacion: $('#ubicacion').val()
             };
 
             for (let i = 0; i < inputs.length; i++) {
                 if (inputs[i].id == 'estado') {
-                    inputs_array[inputs[i].id] = 1;
+                    inputsObject[inputs[i].id] = 1;
                 } else if (inputs[i].id == 'obs') {
-                    inputs_array[inputs[i].id] = ['guardado', 'actualizar'].includes(type) ? inputs[i].value : '';
+                    inputsObject[inputs[i].id] = ['guardado', 'actualizar'].includes(type) ? inputs[i].value : '';
                 } else {
-                    inputs_array[inputs[i].id] = inputs[i].value;
+                    inputsObject[inputs[i].id] = inputs[i].value;
                 }
 
             }
-            console.log(inputs_array);
+            console.log(inputsObject);
             $.ajax({
                 type: "POST",
                 url: "./model/save.php",
                 data: {
                     type: 'actualizar',
-                    datos: JSON.stringify(inputs_array)
+                    datos: JSON.stringify(inputsObject)
                 },
                 dataType: 'json',
                 success: function (response) {
@@ -98,7 +99,7 @@ function estadoLote(type) {
     } else {
         var lote_ingreso = document.querySelector('#ingreso');
         var inputs = lote_ingreso.getElementsByTagName('input');
-        var inputs_array = {
+        var inputsObject = {
             planta: $('#planta').val(),
             especie: $('#especie').val(),
             cliente: $('#cliente').val(),
@@ -106,25 +107,26 @@ function estadoLote(type) {
             fechaEst: $('#fechaEst').val(),
             horaEst: $('#horaEst').val(),
             bultos: $('#bultos').val(),
+            ubicacion: $('#ubicacion').val()
         };
 
         for (let i = 0; i < inputs.length; i++) {
             if (inputs[i].id == 'estado') {
-                inputs_array[inputs[i].id] = ['guardado', 'actualizar'].includes(type) ? 2 : 1;
+                inputsObject[inputs[i].id] = ['guardado', 'actualizar'].includes(type) ? 2 : 1;
             } else if (inputs[i].id == 'obs') {
-                inputs_array[inputs[i].id] = ['guardado', 'actualizar'].includes(type) ? inputs[i].value : '';
+                inputsObject[inputs[i].id] = ['guardado', 'actualizar'].includes(type) ? inputs[i].value : '';
             } else {
-                inputs_array[inputs[i].id] = inputs[i].value;
+                inputsObject[inputs[i].id] = inputs[i].value;
             }
 
         }
-        console.log(inputs_array);
+        console.log(inputsObject);
         $.ajax({
             type: "POST",
             url: "./model/save.php",
             data: {
                 type: type,
-                datos: JSON.stringify(inputs_array)
+                datos: JSON.stringify(inputsObject)
             },
             dataType: 'json',
             success: function (response) {

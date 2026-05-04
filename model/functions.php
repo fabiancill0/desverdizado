@@ -104,4 +104,12 @@ WHERE deta.tpmv_codigo = 1 AND deta.clie_codigo = ? AND desv.lote_espcod = ? AND
     $row = odbc_fetch_array($result);
     return json_encode(['nuevoMov' => $row['movimiento'] + 1]);
   }
+  function existeLoteEnCamara($conn, $planta, $especie, $lote)
+  {
+    $query = "SELECT count(1) as existe FROM fcarrasco.lotexcamara where plde_codigo = ? and lote_espcod = ? and lote_codigo = ?";
+    $result = odbc_prepare($conn, $query);
+    odbc_execute($result, [$planta, $especie, $lote]);
+    $row = odbc_fetch_array($result);
+    return json_encode(['existe' => $row['existe']]);
+  }
 }

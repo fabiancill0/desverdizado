@@ -35,7 +35,8 @@ $datos = [
     'mod2' => $row->lode_mohod2,
     'mod3' => $row->lode_mohod3,
     'dias' => $row->lode_diades,
-    'estado' => ($row->lode_estado == 1) ? 'Desverdizando' : 'Disponible'
+    'estado' => ($row->lode_estado == 1) ? 'Desverdizando' : 'Disponible',
+    'ubicacion' => $row->cama_codigo
 ];
 
 ?>
@@ -207,14 +208,30 @@ $datos = [
                                 </div>
                             </div>
                         </div>
-                        <div class="input-group mb-1">
-                            <div class="form-floating">
-                                <input id="estado" class="form-control" type="text" placeholder="Estado" disabled value="<?= $datos['estado'] ?>">
-                                <label for="estado">Estado</label>
-                            </div>
-                            <div class="form-floating">
-                                <input id="dias" class="form-control" type="text" placeholder="Días Desv." disabled value="<?= $datos['dias'] ?>">
-                                <label for="dias">Días Desv.</label>
+                        <div class="g-0 m-0 p-0 mb-1">
+                            <div class="row justify-content-center g-0">
+                                <div class="col-xl-4 col-6">
+                                    <div class="form-floating">
+                                        <input id="estado" class="form-control" type="text" placeholder="Estado" disabled value="<?= $datos['estado'] ?>">
+                                        <label for="estado">Estado</label>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 col-6">
+                                    <div class="form-floating">
+                                        <input id="dias" class="form-control" type="text" placeholder="Días Desv." disabled value="<?= $datos['dias'] ?>">
+                                        <label for="dias">Días Desv.</label>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 col-12 mt-xl-0 mt-1">
+                                    <div class="form-floating">
+                                        <select id="ubicacion" class="form-select">
+                                            <option value="0">Elegir ubicación</option>
+                                            <option value="8" <?= ($datos['ubicacion'] == 8) ? 'selected' : '' ?>>CAMARA 8</option>
+                                            <option value="9" <?= ($datos['ubicacion'] == 9) ? 'selected' : '' ?>>CAMARA 9</option>
+                                        </select>
+                                        <label for="ubicacion">Ubicación Física</label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <?php
