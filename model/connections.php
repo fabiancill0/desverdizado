@@ -2,9 +2,9 @@
 
 class Connections
 {
-  private $dbServ = "ProdServFtgo_2025";
-  private $username = "afernandez";
-  private $pass = "afernandez";
+  private $dbServ = "SuizaSoftDesarrollo";
+  private $username = "fcarrasco";
+  private $pass = "fcarrasco";
 
   public function __construct() {}
 
