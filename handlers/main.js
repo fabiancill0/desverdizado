@@ -41,12 +41,8 @@ function getDias() {
 }
 function updateSalidaEst() {
     var ingreso = new Date($('#fechaIng').val() + ' ' + $('#horaIng').val());
-    var horasMod = 0;
-    for (let i = 1; i < 4; i++) {
-        horasMod += parseFloat($('#mod' + i).val());
-    }
     var periodo = parseInt($('#periodo').val());
-    var newHours = ingreso.getHours() + horasMod + periodo;
+    var newHours = ingreso.getHours() + periodo;
     ingreso.setHours(newHours);
     $('#horaEst').val(`${String(ingreso.getHours()).padStart(2, '0')}:${String(ingreso.getMinutes()).padStart(2, '0')}`);
     $('#fechaEst').val(`${ingreso.getFullYear()}-${String(ingreso.getMonth() + 1).padStart(2, '0')}-${String(ingreso.getDate()).padStart(2, '0')}`);
