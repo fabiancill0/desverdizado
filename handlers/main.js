@@ -61,7 +61,6 @@ function estadoLote(type) {
                 fechaEst: $('#fechaEst').val(),
                 horaEst: $('#horaEst').val(),
                 bultos: $('#bultos').val(),
-                ubicacion: $('#ubicacion').val()
             };
 
             for (let i = 0; i < inputs.length; i++) {
@@ -103,7 +102,6 @@ function estadoLote(type) {
             fechaEst: $('#fechaEst').val(),
             horaEst: $('#horaEst').val(),
             bultos: $('#bultos').val(),
-            ubicacion: $('#ubicacion').val()
         };
 
         for (let i = 0; i < inputs.length; i++) {

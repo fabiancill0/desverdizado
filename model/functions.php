@@ -22,7 +22,7 @@ class Functions
   function getEspeciesCodRecep($conn)
   {
     $query = "SELECT pro.espe_codigo, espe.espe_nombre FROM DBA.spro_movtofrutagranenca AS pro JOIN dba.especies AS espe ON pro.espe_codigo = espe.espe_codigo
-WHERE pro.clie_codigo <> 15 GROUP BY pro.espe_codigo, espe.espe_nombre ORDER BY pro.espe_codigo";
+ GROUP BY pro.espe_codigo, espe.espe_nombre ORDER BY pro.espe_codigo";
     $result = odbc_exec($conn, $query);
     while ($row = odbc_fetch_array($result)) {
       ?>
@@ -103,13 +103,5 @@ WHERE deta.tpmv_codigo = 1 AND deta.clie_codigo = ? AND desv.lote_espcod = ? AND
     odbc_execute($result, [$planta, $cliente]);
     $row = odbc_fetch_array($result);
     return json_encode(['nuevoMov' => $row['movimiento'] + 1]);
-  }
-  function existeLoteEnCamara($conn, $planta, $especie, $lote)
-  {
-    $query = "SELECT count(1) as existe FROM fcarrasco.lotexcamara where plde_codigo = ? and lote_espcod = ? and lote_codigo = ?";
-    $result = odbc_prepare($conn, $query);
-    odbc_execute($result, [$planta, $especie, $lote]);
-    $row = odbc_fetch_array($result);
-    return json_encode(['existe' => $row['existe']]);
   }
 }

@@ -35,7 +35,7 @@ $queries = new Queries;
                 <h3 class="text-center mb-3">Mantenedor Desverdizado</h3>
             </div>
             <div class="card-body">
-                <input id="planta" type="hidden" value="85" disabled>
+                <input id="planta" type="hidden" value="1" disabled>
                 <input id="statusPass" type="hidden" value="false" disabled>
                 <div class="row g-1 justify-content-center" id="encabezado">
                     <div class="col-xl-5 col-6">
